@@ -1,0 +1,216 @@
+/* ============================================
+   GLOBAL.CSS — Shared styles, variables, fonts
+   Birthday Website — Denim Blue Aesthetic
+   ============================================ */
+
+:root {
+  --denim-dark: #1a2744;
+  --denim-mid: #2d4a7a;
+  --denim-light: #4a7ab5;
+  --denim-pale: #a8c4e0;
+  --denim-texture: #3d5a8a;
+  --cream: #f5f0e8;
+  --cream-warm: #ede8da;
+  --warm-white: #fdfaf5;
+  --gold: #d4a853;
+  --gold-light: #f0cc70;
+  --cork-bg: #c8973e;
+  --cork-mid: #b8853a;
+  --cork-dark: #9a6e2a;
+  --pink-soft: #f4b8c8;
+  --blue-heart: #4a90d9;
+  --star-gold: #f5c842;
+  --font-script: 'Great Vibes', cursive;
+  --font-display: 'Playfair Display', serif;
+  --font-dancing: 'Dancing Script', cursive;
+  --font-body: 'Lato', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ---- Denim texture background ---- */
+.denim-bg {
+  background-color: var(--denim-dark);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.03) 2px,
+      rgba(255,255,255,0.03) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.02) 2px,
+      rgba(255,255,255,0.02) 4px
+    );
+}
+
+/* ---- Cork board texture ---- */
+.cork-bg {
+  background-color: var(--cork-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(180,120,40,0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(140,90,20,0.3) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* ---- Shared card style ---- */
+.card-base {
+  background: var(--warm-white);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  padding: 24px;
+}
+
+/* ---- Stamp/postage border ---- */
+.stamp-border {
+  border: 3px solid var(--denim-mid);
+  position: relative;
+}
+.stamp-border::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed var(--denim-mid);
+  border-radius: 8px;
+}
+
+/* ---- Dashed stitched border (denim pockets) ---- */
+.stitch-border {
+  border: 3px dashed rgba(255,255,255,0.4);
+  border-radius: 8px;
+}
+
+/* ---- Page transitions ---- */
+.page-enter {
+  animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Common animations ---- */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  14%      { transform: scale(1.15); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.1); }
+  70%      { transform: scale(1); }
+}
+@keyframes twinkle {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.3; transform: scale(0.7); }
+}
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-60px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes candleFlicker {
+  0%,100% { opacity: 1; transform: scaleX(1); }
+  25%      { opacity: 0.85; transform: scaleX(0.9); }
+  50%      { opacity: 0.95; transform: scaleX(1.05); }
+  75%      { opacity: 0.8; transform: scaleX(0.85); }
+}
+
+.animate-fade-down  { animation: fadeDown  0.7s ease forwards; }
+.animate-fade-up    { animation: fadeUp    0.7s ease 0.2s both; }
+.animate-fade-left  { animation: fadeLeft  0.7s ease 0.1s both; }
+.animate-fade-right { animation: fadeRight 0.7s ease 0.3s both; }
+.animate-fade-up-delay { animation: fadeUp 0.7s ease 0.5s both; }
+.animate-bounce-in  { animation: bounceIn  0.8s cubic-bezier(0.175,0.885,0.32,1.275) both; }
+.animate-float      { animation: float 4s ease-in-out infinite; }
+.animate-pulse      { animation: pulse 2s ease-in-out infinite; }
+.animate-heartbeat  { animation: heartbeat 1.5s ease-in-out infinite; }
+
+/* ---- Back button ---- */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateX(-3px);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+::-webkit-scrollbar-thumb { background: var(--denim-light); border-radius: 3px; }
+
+/* ---- Selection ---- */
+::selection {
+  background: var(--blue-heart);
+  color: white;
+}

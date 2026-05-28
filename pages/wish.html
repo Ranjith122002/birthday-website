@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Make a Wish 🎂</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    .wish-made-msg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .wish-made-msg.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .wish-made-text {
+      font-family: var(--font-script);
+      font-size: clamp(36px, 6vw, 60px);
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 40px rgba(255,255,200,0.8);
+      animation: float 3s ease-in-out infinite;
+      padding: 0 20px;
+    }
+    .wish-made-sub {
+      font-family: var(--font-dancing);
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .wish-reset-btn {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.5);
+      color: white;
+      font-family: var(--font-dancing);
+      font-size: 18px;
+      padding: 12px 32px;
+      border-radius: 30px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .wish-reset-btn:hover { background: rgba(255,255,255,0.35); transform: scale(1.05); }
+
+    /* Denim flower sticker */
+    .denim-flower {
+      color: rgba(200,230,255,0.5);
+      font-size: 80px;
+      position: absolute;
+      left: 5%;
+      bottom: 15%;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+
+    /* Party hat on teddy */
+    .party-hat {
+      position: absolute;
+      top: -10px;
+      right: 5px;
+      font-size: 24px;
+      transform: rotate(20deg);
+    }
+  </style>
+</head>
+<body class="wish-body">
+
+  <a href="../index.html" class="back-btn">← Go Back</a>
+
+  <div class="wish-container page-enter">
+    <div class="wish-stamp-frame">
+
+      <!-- Star decoration -->
+      <div class="wish-star">⭐</div>
+
+      <!-- Main title -->
+      <h1 class="wish-title">Close your eyes and make a wish!</h1>
+
+      <!-- Blow hint -->
+      <p class="blow-hint">blow out ur candle!</p>
+
+      <!-- Content row: flower | cake | teddy -->
+      <div class="wish-content-row">
+
+        <!-- Flower sticker -->
+        <div class="wish-flower">❄️</div>
+
+        <!-- Cake + candle -->
+        <div class="cake-container" id="cakeContainer">
+          <span class="candle-flame" id="candleFlame">🔥</span>
+          <span class="cake-emoji-large">🎂</span>
+          <button class="blow-btn" onclick="blowCandle()" id="blowBtn">
+            💨 Blow out the candle!
+          </button>
+        </div>
+
+        <!-- Teddy bear -->
+        <div class="teddy-container">
+          <div class="party-hat">🎉</div>
+          <div class="teddy-emoji">🧸</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wish made message -->
+  <div class="wish-made-msg" id="wishMadeMsg">
+    <div class="wish-made-text">✨ Your wish has been made! ✨</div>
+    <p class="wish-made-sub">May everything you dreamed of come true 💙</p>
+    <button class="wish-reset-btn" onclick="resetWish()">🕯️ Light it again</button>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- Bottom nav -->
+  <div style="position:fixed;bottom:24px;right:24px;z-index:100;">
+    <a href="memories.html" style="
+      background:rgba(74,122,181,0.7);
+      backdrop-filter:blur(10px);
+      color:white;
+      padding:12px 24px;
+      border-radius:25px;
+      text-decoration:none;
+      font-family:'Lato',sans-serif;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.3);
+    ">Next: Memories 💛 →</a>
+  </div>
+
+  <script src="../js/animations.js"></script>
+  <script>
+    let wishMade = false;
+
+    function blowCandle() {
+      if (wishMade) return;
+      wishMade = true;
+
+      const flame = document.getElementById('candleFlame');
+      const btn = document.getElementById('blowBtn');
+
+      // Blow out animation
+      flame.style.transition = 'all 0.5s ease';
+      flame.style.opacity = '0';
+      flame.style.transform = 'translateX(-50%) scale(2) translateY(-20px)';
+
+      btn.textContent = '🌟 Wish made!';
+      btn.style.opacity = '0.5';
+      btn.disabled = true;
+
+      // Launch confetti
+      setTimeout(() => {
+        BirthdayAnimations.launchConfetti(100);
+      }, 300);
+
+      // Show wish made message
+      setTimeout(() => {
+        document.getElementById('wishMadeMsg').classList.add('show');
+      }, 1200);
+    }
+
+    function resetWish() {
+      wishMade = false;
+      const flame = document.getElementById('candleFlame');
+      const btn = document.getElementById('blowBtn');
+      flame.style.opacity = '1';
+      flame.style.transform = 'translateX(-50%) scale(1) translateY(0)';
+      btn.textContent = '💨 Blow out the candle!';
+      btn.style.opacity = '1';
+      btn.disabled = false;
+      document.getElementById('wishMadeMsg').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

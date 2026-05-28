@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dear Love 💙</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="letter-body">
+
+  <a href="../index.html" class="back-btn">← Go Back</a>
+
+  <!-- Decorative stars scattered around -->
+  <div class="letter-page-deco" id="pageDeco"></div>
+
+  <div class="letter-container page-enter">
+
+    <!-- LEFT: Audio player + Denim pocket with photos -->
+    <div class="photos-pocket-section">
+
+      <!-- Audio waveform card -->
+      <div class="audio-player-card">
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+        <div class="waveform-bars" id="waveform">
+          <!-- bars injected by JS -->
+        </div>
+      </div>
+
+      <!-- Denim pocket photos -->
+      <div class="denim-pocket">
+        <div class="photos-grid">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="../assets/images/photo1.svg" alt="Memory 1" style="width:100%;height:100%;object-fit:cover;border-radius:2px;" onerror="this.style.display='none';this.parentElement.innerHTML='📸'"/>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="../assets/images/photo2.svg" alt="Memory 2" style="width:100%;height:100%;object-fit:cover;border-radius:2px;" onerror="this.style.display='none';this.parentElement.innerHTML='📸'"/>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="../assets/images/photo3.svg" alt="Memory 3" style="width:100%;height:100%;object-fit:cover;border-radius:2px;" onerror="this.style.display='none';this.parentElement.innerHTML='📸'"/>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="../assets/images/photo4.svg" alt="Memory 4" style="width:100%;height:100%;object-fit:cover;border-radius:2px;" onerror="this.style.display='none';this.parentElement.innerHTML='📸'"/>
+            </div>
+          </div>
+        </div>
+        <!-- Blue heart sticker -->
+        <div class="blue-heart-sticker">💙</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Letter card -->
+    <div class="letter-card">
+      <div class="letter-bow">🎀</div>
+
+      <span class="letter-title">Dear Love</span>
+      <div class="letter-underline"></div>
+
+      <p class="letter-body-text">Today is your special day, but honestly, every day with you already feels special. You have this incredible way of making every moment feel brighter, and I'm beyond grateful for the love, joy, and warmth you bring into my life.
+
+On your special day, I want you to know just how deeply you mean to me. Thank you for being my love, my joy, and my everything.
+
+I wish you all the happiness, success, and love in the world today and always. May this year bring you everything you've dreamed of and more!
+
+Here's to many more birthdays and beautiful moments we'll share. I love you more than you'll ever know!</p>
+
+      <div class="letter-signature">— Forever Yours 💙</div>
+    </div>
+
+  </div>
+
+  <!-- Page navigation -->
+  <div style="position:fixed;bottom:24px;right:24px;z-index:100;">
+    <a href="present.html" style="
+      background:rgba(74,122,181,0.8);
+      backdrop-filter:blur(10px);
+      color:white;
+      padding:12px 24px;
+      border-radius:25px;
+      text-decoration:none;
+      font-family:'Lato',sans-serif;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.3);
+      transition:all 0.3s;
+      display:inline-block;
+    " onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+      Next: Presents 🎁 →
+    </a>
+  </div>
+
+  <script src="../js/animations.js"></script>
+  <script>
+    // Scatter star decorations
+    const deco = document.getElementById('pageDeco');
+    const starEmojis = ['⭐','✦','✨','🌟','💫'];
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('div');
+      s.className = 'star-deco';
+      s.textContent = starEmojis[i % starEmojis.length];
+      s.style.top = Math.random() * 95 + 'vh';
+      s.style.left = Math.random() * 95 + 'vw';
+      s.style.fontSize = (14 + Math.random() * 16) + 'px';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      deco.appendChild(s);
+    }
+
+    // Build waveform bars
+    const wf = document.getElementById('waveform');
+    const heights = [6,10,14,8,18,12,22,16,10,8,20,14,6,18,12,24,10,16,8,14,20,12,6,18,10];
+    heights.forEach(h => {
+      const bar = document.createElement('div');
+      bar.className = 'waveform-bar';
+      bar.style.height = h + 'px';
+      bar.style.flexShrink = '0';
+      wf.appendChild(bar);
+    });
+
+    // Audio play toggle (visual only — replace src with real audio file)
+    let playing = false;
+    let waveInterval = null;
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById('playBtn');
+      btn.textContent = playing ? '⏸' : '▶';
+      btn.classList.toggle('playing', playing);
+
+      if (playing) {
+        waveInterval = setInterval(() => {
+          BirthdayAnimations.animateWaveform('waveform', true);
+        }, 200);
+      } else {
+        clearInterval(waveInterval);
+        BirthdayAnimations.animateWaveform('waveform', false);
+      }
+    }
+  </script>
+</body>
+</html>

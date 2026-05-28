@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hey Bestie! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0f1a2e;
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(255,200,50,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(50,180,255,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255,120,180,0.06) 0%, transparent 60%);
+      font-family: 'Lato', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Floating emoji background ── */
+    .bg-emojis { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .bg-emoji {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { opacity:0; transform:translateY(100vh) rotate(0deg); }
+      10%  { opacity:0.4; }
+      90%  { opacity:0.2; }
+      100% { opacity:0; transform:translateY(-100px) rotate(25deg); }
+    }
+
+    /* ── Stars ── */
+    .star { position:absolute; width:3px; height:3px; background:white; border-radius:50%; animation:twinkle ease-in-out infinite; }
+    @keyframes twinkle { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* ── Main container ── */
+    .container {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 28px;
+      max-width: 920px;
+      width: 100%;
+      animation: fadeUp .7s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── LEFT: polaroid photos stack ── */
+    .photos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Photo booth strip */
+    .photo-strip {
+      background: white;
+      border-radius: 6px;
+      padding: 8px 8px 6px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+      transform: rotate(-3deg);
+      transition: transform .3s;
+    }
+    .photo-strip:hover { transform: rotate(0deg) scale(1.02); }
+
+    .photo-strip-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-slot {
+      background: linear-gradient(135deg, #2a4a7a, #1a2a5a);
+      height: 72px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 28px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .strip-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .strip-label {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      padding: 4px 0 2px;
+      font-style: italic;
+    }
+
+    /* Fun sticker card */
+    .sticker-card {
+      background: linear-gradient(135deg, #1e3a5f, #162a4a);
+      border: 2px dashed rgba(255,200,50,0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transform: rotate(2deg);
+      transition: transform .3s;
+    }
+    .sticker-card:hover { transform: rotate(0deg); }
+
+    .sticker-row { font-size: 32px; letter-spacing: 6px; margin-bottom: 10px; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    .sticker-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    /* Years badge */
+    .years-badge {
+      background: linear-gradient(135deg, #f5c842, #e8a020);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(245,200,66,0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    .years-num { font-size: 26px; font-weight: 700; color: #5a3a00; line-height: 1; }
+    .years-text { font-size: 9px; font-weight: 700; color: #7a5000; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── RIGHT: Friendship letter card ── */
+    .letter-card {
+      background: #fffef5;
+      border-radius: 20px;
+      padding: 40px 44px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ruled lines on letter */
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(100,150,255,0.1) 31px,
+        rgba(100,150,255,0.1) 32px
+      );
+      pointer-events: none;
+    }
+
+    /* Red margin line */
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 58px;
+      width: 1px;
+      background: rgba(255,100,100,0.2);
+    }
+
+    .letter-inner { position: relative; z-index: 2; }
+
+    .letter-date {
+      font-size: 12px;
+      color: #aaa;
+      text-align: right;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: #1a3a6a;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .letter-underline {
+      width: 70%;
+      height: 2px;
+      background: linear-gradient(90deg, #f5c842, transparent);
+      margin-bottom: 24px;
+      border-radius: 1px;
+    }
+
+    .letter-body {
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px;
+      color: #333;
+      line-height: 2.1;
+      white-space: pre-line;
+    }
+
+    .letter-body em {
+      color: #1a6aaa;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .letter-sign {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sign-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: #1a3a6a;
+    }
+
+    .sign-emojis { font-size: 24px; letter-spacing: 4px; }
+
+    /* Stamp corner */
+    .stamp-corner {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #4a7ab5, #2d5a9a);
+      color: white;
+      width: 52px;
+      height: 62px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3);
+      transform: rotate(3deg);
+    }
+    .stamp-corner span { font-size: 8px; letter-spacing: 1px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+    /* ── Back + Next buttons ── */
+    .back-btn {
+      position: fixed; top:20px; left:20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white; padding: 8px 18px;
+      border-radius: 20px; text-decoration: none;
+      font-size: 13px; z-index: 100; transition: all .3s;
+    }
+    .back-btn:hover { background:rgba(255,255,255,.2); transform:translateX(-3px); }
+
+    .next-btn {
+      position: fixed; bottom:24px; right:24px; z-index:100;
+      background: rgba(245,200,66,0.8);
+      backdrop-filter: blur(10px);
+      color: #2a1a00; padding: 12px 26px;
+      border-radius: 25px; text-decoration: none;
+      font-family: 'Lato', sans-serif; font-size: 14px; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: all .3s;
+      box-shadow: 0 4px 20px rgba(245,200,66,0.3);
+    }
+    .next-btn:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(245,200,66,0.4); }
+
+    /* ── Responsive ── */
+    @media(max-width:680px) {
+      .container { grid-template-columns:1fr; }
+      .letter-card { padding:28px 24px; }
+      .letter-greeting { font-size:30px; }
+      .letter-body { font-size:15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../index.html" class="back-btn">← Home</a>
+
+  <!-- Floating emojis bg -->
+  <div class="bg-emojis" id="bgEmojis"></div>
+
+  <div class="container">
+
+    <!-- LEFT -->
+    <div class="photos-stack">
+
+      <!-- Photo booth strip -->
+      <div class="photo-strip">
+        <div class="photo-strip-inner">
+          <div class="strip-slot">
+            <img src="../assets/images/photo1.svg" alt="Friend 1" onerror="this.style.display='none'"/>
+            📸
+          </div>
+          <div class="strip-slot">
+            <img src="../assets/images/photo2.svg" alt="Friend 2" onerror="this.style.display='none'"/>
+            📸
+          </div>
+          <div class="strip-slot">
+            <img src="../assets/images/photo3.svg" alt="Friend 3" onerror="this.style.display='none'"/>
+            📸
+          </div>
+        </div>
+        <div class="strip-label">📷 our moments</div>
+      </div>
+
+      <!-- Fun sticker card -->
+      <div class="sticker-card">
+        <div class="sticker-row">🎉🎊🥳</div>
+        <div class="sticker-text">
+          You're not just a friend —<br/>
+          you're a whole vibe ✨
+        </div>
+      </div>
+
+      <!-- Years badge -->
+      <div class="years-badge">
+        <div class="years-num">BFF</div>
+        <div class="years-text">Forever</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Letter -->
+    <div class="letter-card">
+      <div class="stamp-corner">🎂<span>BDAY</span></div>
+
+      <div class="letter-inner">
+        <div class="letter-date" id="letterDate"></div>
+
+        <span class="letter-greeting">Hey Bestie! 🎉</span>
+        <div class="letter-underline"></div>
+
+        <p class="letter-body">Today is YOUR day and I just had to remind you how <em>absolutely awesome</em> you are!
+
+From all the crazy adventures we've been on, to the late-night laughs that made no sense but felt like everything — every single memory with you is one I'll keep forever.
+
+You're the friend who shows up <em>no matter what</em>. The one who makes everything ten times more fun just by being there. The one I can be completely weird with and you never judge.
+
+Life would honestly be so much more boring without you in it. <em>Thank you</em> for being you — loud, funny, real, and an absolute legend.
+
+Wishing you the <em>best birthday</em> you've ever had. You deserve all of it — the cake, the laughs, the good times, and everything in between.
+
+Here's to more memories, more chaos, and more us! 🥳</p>
+
+        <div class="letter-sign">
+          <span class="sign-name">Your Best Friend</span>
+          <span class="sign-emojis">🎂🎈✨</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="present.html" class="next-btn">Next: Presents 🎁 →</a>
+
+  <script>
+    // Set date
+    document.getElementById('letterDate').textContent =
+      new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    // Floating bg emojis
+    const emojis = ['🎉','🎊','⭐','✨','🥳','🎈','💛','🌟','🎁','🎂'];
+    const bg = document.getElementById('bgEmojis');
+
+    // Stars
+    for (let i = 0; i < 50; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top  = Math.random() * 100 + 'vh';
+      s.style.animationDuration  = (2 + Math.random() * 3) + 's';
+      s.style.animationDelay     = Math.random() * 3 + 's';
+      bg.appendChild(s);
+    }
+
+    // Floating emojis
+    function addEmoji() {
+      const el = document.createElement('div');
+      el.className = 'bg-emoji';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (14 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (7 + Math.random() * 6) + 's';
+      el.style.animationDelay    = Math.random() * 2 + 's';
+      bg.appendChild(el);
+      setTimeout(() => el.remove(), 14000);
+    }
+
+    for (let i = 0; i < 12; i++) setTimeout(addEmoji, i * 500);
+    setInterval(addEmoji, 1500);
+  </script>
+</body>
+</html>

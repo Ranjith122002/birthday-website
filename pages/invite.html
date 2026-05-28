@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You're Invited 💌</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* Denim texture left strip */
+    .denim-left-strip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      background: #2d4a7a;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+      z-index: 1;
+    }
+
+    /* Wavy stamp border on invite card */
+    .invite-wavy-border {
+      position: absolute;
+      inset: 8px;
+      border: 2px solid var(--denim-light);
+      border-radius: 6px;
+      pointer-events: none;
+      /* SVG wave border using outline trick */
+      background: none;
+    }
+
+    /* Invite stamp outer (postage style) */
+    .stamp-outer {
+      background: white;
+      border-radius: 4px;
+      padding: 6px;
+      position: relative;
+    }
+
+    /* Perforated edge simulation */
+    .stamp-outer::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle, var(--denim-dark) 3px, transparent 3px) top    / 14px 14px,
+        radial-gradient(circle, var(--denim-dark) 3px, transparent 3px) bottom / 14px 14px,
+        radial-gradient(circle, var(--denim-dark) 3px, transparent 3px) left   / 14px 14px,
+        radial-gradient(circle, var(--denim-dark) 3px, transparent 3px) right  / 14px 14px;
+      background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    }
+
+    /* Floating cookie monster */
+    .cookie-deco {
+      position: fixed;
+      bottom: 80px;
+      left: 90px;
+      font-size: 64px;
+      z-index: 10;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+
+    /* Prada bag sticker */
+    .prada-sticker {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%) rotate(5deg);
+      background: white;
+      border-radius: 8px;
+      padding: 12px 10px;
+      font-family: 'Times New Roman', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #222;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      z-index: 10;
+      animation: float 5s ease-in-out infinite 1s;
+    }
+    .prada-sticker span { display: block; font-size: 9px; letter-spacing: 1px; color: #888; }
+
+    /* Stamp card interior */
+    .stamp-interior {
+      padding: 28px 24px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .invite-ribbon-tl, .invite-ribbon-tr {
+      font-size: 22px;
+    }
+    .invite-ribbon-tl { transform: rotate(-30deg); display: inline-block; }
+    .invite-ribbon-tr { transform: rotate(30deg); display: inline-block; }
+
+    /* Add to calendar button */
+    .add-cal-btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--denim-mid), var(--denim-light));
+      color: white;
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      text-transform: uppercase;
+    }
+    .add-cal-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(74,122,181,0.4); }
+  </style>
+</head>
+<body class="invite-body">
+
+  <a href="../index.html" class="back-btn">← Go Back</a>
+  <div class="denim-left-strip"></div>
+
+  <!-- Floating decorations -->
+  <div class="cookie-deco">🍪</div>
+  <div class="prada-sticker">PRADA<span>MILANO</span></div>
+
+  <div class="invite-layout page-enter" style="padding-left:80px;">
+
+    <!-- LEFT: September calendar card -->
+    <div class="invite-cal-section">
+      <div class="invite-calendar-card">
+        <div class="invite-cal-clip">📎</div>
+
+        <div style="margin-top:16px;" class="calendar-header">
+          <button class="cal-nav">&lt;</button>
+          <div class="cal-month-year">
+            <div class="cal-month">September</div>
+            <div class="cal-year">2025</div>
+          </div>
+          <button class="cal-nav">&gt;</button>
+        </div>
+
+        <table class="cal-table" style="margin-top:8px;">
+          <thead>
+            <tr>
+              <th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th>
+            </tr>
+          </thead>
+          <tbody id="inviteCalBody"></tbody>
+        </table>
+
+        <!-- Denim flower sticker on calendar -->
+        <div style="position:absolute;top:-15px;left:12px;font-size:28px;animation:float 4s ease-in-out infinite;">❄️</div>
+      </div>
+
+      <!-- Small couple photo below calendar -->
+      <div style="
+        margin-top:16px;
+        background:white;
+        border-radius:10px;
+        padding:6px 6px 18px;
+        box-shadow:0 4px 16px rgba(0,0,0,0.3);
+        transform:rotate(-2deg);
+        max-width:240px;
+      ">
+        <div style="
+          background:linear-gradient(135deg,var(--denim-mid),var(--denim-light));
+          height:120px;
+          border-radius:6px;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+        ">
+          <img src="../assets/images/couple.svg" alt="Couple" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" onerror="this.style.display='none';this.parentElement.innerHTML='👫'"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Invitation stamp card -->
+    <div style="position:relative;">
+      <div class="stamp-outer animate-fade-right">
+        <div class="stamp-interior">
+
+          <!-- Ribbons top corners -->
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span class="invite-ribbon-tl">🎀</span>
+            <span class="invite-ribbon-tr">🎀</span>
+          </div>
+
+          <div class="invite-top-text">You're Invited To The</div>
+
+          <div class="invite-main-title">24th Birthday</div>
+          <div class="invite-of">OF</div>
+          <span class="invite-name">Muza</span>
+
+          <div class="invite-cake-deco">🎂</div>
+
+          <div class="invite-details">
+            Saturday, 27th September<br/>
+            08:00 AM at Teret Eco Park<br/>
+            Dress code: Blue & White 💙
+          </div>
+
+          <!-- Ribbons bottom corners -->
+          <div style="display:flex;justify-content:space-between;margin-top:12px;">
+            <span style="font-size:18px;transform:rotate(20deg);display:inline-block;">🎀</span>
+            <span style="font-size:18px;transform:rotate(-20deg);display:inline-block;">🎀</span>
+          </div>
+
+          <div style="text-align:center;">
+            <a href="#" class="add-cal-btn" onclick="addToCalendar()">📅 Save the Date</a>
+          </div>
+        </div>
+
+        <!-- Wavy inner border -->
+        <div class="invite-wavy-border"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:12px;">
+    <a href="wish.html" style="background:rgba(74,122,181,0.7);backdrop-filter:blur(10px);color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-family:'Lato',sans-serif;font-size:12px;border:1px solid rgba(255,255,255,0.3);">← Make a Wish</a>
+    <a href="memories.html" style="background:rgba(74,122,181,0.7);backdrop-filter:blur(10px);color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-family:'Lato',sans-serif;font-size:12px;border:1px solid rgba(255,255,255,0.3);">Memories 💜 →</a>
+  </div>
+
+  <script src="../js/calendar.js"></script>
+  <script>
+    // Reuse calendar logic for invite page
+    const inviteCalBody = document.getElementById('inviteCalBody');
+    if (inviteCalBody) {
+      const BIRTHDAY = 27, totalDays = 30, startDay = 0;
+      let cells = [];
+      for (let i = 0; i < startDay; i++) cells.push('');
+      for (let d = 1; d <= totalDays; d++) cells.push(d);
+      while (cells.length % 7 !== 0) cells.push('');
+      let html = '';
+      for (let i = 0; i < cells.length; i += 7) {
+        html += '<tr>';
+        for (let j = i; j < i + 7; j++) {
+          const day = cells[j];
+          if (!day) html += '<td></td>';
+          else if (day === BIRTHDAY) html += `<td class="birthday-day" title="🎂">${day}</td>`;
+          else html += `<td>${day}</td>`;
+        }
+        html += '</tr>';
+      }
+      inviteCalBody.innerHTML = html;
+    }
+
+    function addToCalendar() {
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Muza%27s+24th+Birthday+🎂&dates=20250927T080000/20250927T200000&details=Happy+Birthday+Muza!+🎉💙&location=Teret+Eco+Park`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>

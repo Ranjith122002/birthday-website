@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 💙</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/landing.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    .landing-body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; width:100%; max-width:1100px; align-items:center; }
+    .heart-svg-wrap { width:220px; height:220px; margin:auto; }
+    .heart-svg-wrap svg { filter: drop-shadow(0 0 20px rgba(74,144,217,0.5)); }
+    .center-col { text-align:center; }
+    .main-title { font-family:var(--font-script); font-size:clamp(52px,8vw,88px); color:white; line-height:1.1; text-shadow:0 0 40px rgba(74,144,217,0.7), 0 4px 20px rgba(0,0,0,0.4); animation:float 5s ease-in-out infinite; }
+    .top-badge { background:rgba(255,255,255,0.12); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.25); color:white; font-family:var(--font-dancing); font-size:20px; padding:8px 28px; border-radius:30px; margin-bottom:28px; letter-spacing:2px; display:flex; align-items:center; gap:10px; }
+    .subtitle-deco { color:rgba(255,255,255,0.55); font-family:var(--font-body); font-size:13px; letter-spacing:3px; margin-top:14px; font-style:italic; }
+    .deco-stars { color:var(--gold-light); font-size:20px; letter-spacing:8px; margin-bottom:14px; animation:twinkle 2s ease-in-out infinite; }
+    .cal-wrapper { background:white; border-radius:12px; padding:18px; box-shadow:0 8px 32px rgba(0,0,0,0.3); max-width:250px; width:100%; position:relative; margin:auto; }
+    .cal-clip { position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-size:28px; }
+    .cal-header { display:flex; align-items:center; justify-content:space-between; margin-top:10px; margin-bottom:10px; }
+    .cal-month { font-family:var(--font-dancing); font-size:22px; color:var(--denim-dark); font-weight:700; }
+    .cal-yr { font-size:12px; color:var(--denim-mid); font-weight:600; }
+    .cal-nav { background:none; border:1px solid var(--denim-pale); border-radius:50%; width:26px; height:26px; cursor:pointer; color:var(--denim-mid); font-size:12px; transition:all 0.2s; }
+    .cal-nav:hover { background:var(--denim-light); color:white; }
+    .cal-table { width:100%; border-collapse:collapse; font-size:11px; }
+    .cal-table th { color:var(--denim-light); font-weight:700; padding:3px 2px; text-align:center; font-size:9px; letter-spacing:0.5px; }
+    .cal-table td { text-align:center; padding:4px 2px; color:#555; border-radius:50%; cursor:pointer; transition:all 0.2s; }
+    .cal-table td:hover { background:var(--denim-pale); color:white; }
+    .cal-table td.birthday-day { background:linear-gradient(135deg,var(--denim-light),var(--blue-heart)); color:white!important; font-weight:700; border-radius:50%; box-shadow:0 2px 8px rgba(74,144,217,0.5); animation:pulse 2s ease-in-out infinite; }
+    .gift-area { text-align:center; margin-top:10px; }
+    .gift-bounce { font-size:30px; display:inline-block; cursor:pointer; animation:bounce 2s ease-in-out infinite; transition:transform 0.3s; }
+    .gift-bounce:hover { transform:scale(1.25) rotate(8deg); }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .click-hint { font-size:10px; color:var(--denim-mid); font-style:italic; margin-top:2px; }
+    .bottom-nav { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:32px; }
+    .nav-btn { background:rgba(255,255,255,0.1); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.25); color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-family:var(--font-body); font-size:13px; transition:all 0.3s ease; cursor:pointer; }
+    .nav-btn:hover { background:rgba(255,255,255,0.22); transform:translateY(-3px); box-shadow:0 8px 25px rgba(74,144,217,0.3); }
+    .floating-deco { position:fixed; font-size:38px; animation:float 4s ease-in-out infinite; z-index:5; pointer-events:none; opacity:0.65; }
+    .floating-deco.cookie { bottom:10%; left:5%; animation-delay:1s; }
+    .floating-deco.tulip { bottom:14%; right:5%; animation-delay:0.5s; }
+    @media(max-width:768px){ .hero-grid{grid-template-columns:1fr;gap:20px;} }
+  </style>
+</head>
+<body class="landing-body">
+
+  <div class="hearts-bg" id="heartsContainer"></div>
+  <div class="stars-bg" id="starsContainer"></div>
+
+  <div class="top-badge animate-fade-down">
+    <span>🎉</span> Happy Birthday! <span>🎉</span>
+  </div>
+
+  <div class="hero-grid">
+    <!-- LEFT: Heart photo -->
+    <div class="animate-fade-left" style="display:flex;flex-direction:column;align-items:center;">
+      <div class="heart-svg-wrap">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="hc"><path d="M110,190 C110,190 20,135 20,75 C20,44 44,25 68,31 C87,36 110,56 110,56 C110,56 133,36 152,31 C176,25 200,44 200,75 C200,135 110,190 110,190Z"/></clipPath>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a7ab5"/><stop offset="100%" stop-color="#1a3a6a"/></linearGradient>
+          </defs>
+          <g clip-path="url(#hc)">
+            <rect width="220" height="220" fill="url(#hg)"/>
+            <image href="assets/images/hero-photo.svg" x="0" y="0" width="220" height="220" preserveAspectRatio="xMidYMid slice"/>
+            <!-- Person silhouette placeholder -->
+            <circle cx="110" cy="80" r="38" fill="rgba(255,255,255,0.2)"/>
+            <ellipse cx="110" cy="165" rx="56" ry="40" fill="rgba(255,255,255,0.15)"/>
+            <text x="110" y="210" text-anchor="middle" font-family="Arial" font-size="11" fill="rgba(255,255,255,0.6)">Your Photo</text>
+          </g>
+          <path d="M110,190 C110,190 20,135 20,75 C20,44 44,25 68,31 C87,36 110,56 110,56 C110,56 133,36 152,31 C176,25 200,44 200,75 C200,135 110,190 110,190Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <!-- Lace dots around heart -->
+          <circle cx="20" cy="75" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="200" cy="75" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="65" cy="30" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="155" cy="30" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="110" cy="190" r="3" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <span style="font-family:var(--font-body);font-weight:700;font-size:22px;background:var(--denim-light);color:white;padding:4px 14px;border-radius:6px;">Birth</span><span style="font-family:var(--font-script);font-size:30px;color:var(--gold-light);margin-left:5px;">day</span>
+      </div>
+    </div>
+
+    <!-- CENTER: Title -->
+    <div class="center-col animate-fade-up">
+      <div class="deco-stars">⭐ ✦ ⭐</div>
+      <h1 class="main-title">Happy<br/>Birthday</h1>
+      <div style="font-size:32px;margin-top:18px;animation:float 3s ease-in-out infinite;">❄️</div>
+    </div>
+
+    <!-- RIGHT: Calendar -->
+    <div class="animate-fade-right" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="cal-wrapper">
+        <div class="cal-clip">📎</div>
+        <div class="cal-header">
+          <button class="cal-nav">&lt;</button>
+          <div><div class="cal-month">September</div><div class="cal-yr">2025</div></div>
+          <button class="cal-nav">&gt;</button>
+        </div>
+        <table class="cal-table">
+          <thead><tr><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th></tr></thead>
+          <tbody id="calBody"></tbody>
+        </table>
+        <div class="gift-area">
+          <div class="gift-bounce" onclick="window.location.href='pages/present.html'">🎁</div>
+          <div class="click-hint">click to open</div>
+        </div>
+      </div>
+      <!-- Couple photo -->
+      <div style="background:linear-gradient(135deg,var(--denim-mid),var(--denim-light));border-radius:10px;width:100%;max-width:250px;height:72px;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,0.25);font-size:36px;overflow:hidden;">
+        <img src="assets/images/couple.svg" alt="Us" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='👫'"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav animate-fade-up-delay">
+    <a href="pages/friendship.html" class="nav-btn">🤝 Friendship Letter</a>
+    <a href="pages/present.html"   class="nav-btn">🎁 Presents</a>
+    <a href="pages/wish.html"      class="nav-btn">🎂 Make a Wish</a>
+    <a href="pages/memories.html"  class="nav-btn">💛 Memories</a>
+  </div>
+
+  <div class="floating-deco cookie">🍪</div>
+  <div class="floating-deco tulip">🌷</div>
+
+  <script src="js/hearts.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

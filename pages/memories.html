@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cute Memories 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #07071a;
+      font-family: 'Lato', sans-serif;
+      padding: 90px 24px 70px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════
+       BACKGROUND LAYERS
+    ══════════════════════════════ */
+
+    /* Animated aurora blobs */
+    .aurora {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      animation: blobDrift ease-in-out infinite alternate;
+    }
+    .aurora-blob:nth-child(1) {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #6a00ff, transparent);
+      top: -100px; left: -100px;
+      animation-duration: 14s;
+    }
+    .aurora-blob:nth-child(2) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #ff0080, transparent);
+      top: 30%; right: -80px;
+      animation-duration: 18s; animation-delay: -5s;
+    }
+    .aurora-blob:nth-child(3) {
+      width: 700px; height: 400px;
+      background: radial-gradient(circle, #0080ff, transparent);
+      bottom: -80px; left: 20%;
+      animation-duration: 22s; animation-delay: -9s;
+    }
+    .aurora-blob:nth-child(4) {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      top: 60%; left: 60%;
+      animation-duration: 16s; animation-delay: -3s;
+      opacity: 0.1;
+    }
+    @keyframes blobDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    /* Star field */
+    .starfield {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white; border-radius: 50%;
+      animation: starTwinkle ease-in-out infinite;
+    }
+    @keyframes starTwinkle {
+      0%,100% { opacity: 0.9; transform: scale(1); }
+      50%      { opacity: 0.1; transform: scale(0.5); }
+    }
+
+    /* Rain */
+    .rain {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1;
+      overflow: hidden;
+    }
+    .drop {
+      position: absolute; width: 1.5px; border-radius: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(160,100,255,0.4));
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(-40px) rotate(10deg); opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 0.4; }
+      to   { transform: translateY(110vh) rotate(10deg); opacity: 0; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 2;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute; bottom: 0; opacity: 0;
+      animation: particleRise linear infinite;
+    }
+    @keyframes particleRise {
+      0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+      15%  { opacity: 0.8; }
+      85%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-90vh) scale(1) rotate(30deg); }
+    }
+
+    /* ══════════════════════════════
+       BACK / MUSIC BUTTONS
+    ══════════════════════════════ */
+    .back-btn {
+      position: fixed; top: 20px; left: 20px; z-index: 300;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white; padding: 9px 20px;
+      border-radius: 25px; text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateX(-4px);
+      box-shadow: 0 6px 28px rgba(106,0,255,0.3);
+    }
+
+    .music-btn {
+      position: fixed; top: 20px; right: 20px; z-index: 300;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white; width: 46px; height: 46px;
+      border-radius: 50%; font-size: 19px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .music-btn:hover {
+      background: rgba(255,255,255,0.16);
+      box-shadow: 0 6px 28px rgba(255,0,128,0.3);
+    }
+    .music-btn.spin { animation: spinBtn 3s linear infinite; }
+    @keyframes spinBtn { to { transform: rotate(360deg); } }
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    .header {
+      position: relative; z-index: 10;
+      text-align: center; margin-bottom: 56px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,0,128,0.1));
+      border: 1px solid rgba(255,215,0,0.25);
+      backdrop-filter: blur(10px);
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px; color: #ffd700;
+      padding: 6px 24px; border-radius: 30px;
+      letter-spacing: 2px; margin-bottom: 16px;
+      animation: fadeDown 0.7s ease both;
+      box-shadow: 0 0 30px rgba(255,215,0,0.1);
+    }
+
+    .header-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(44px, 7vw, 72px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #ffd700 40%, #ff80c0 80%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeDown 0.7s ease 0.1s both, shimmerText 4s linear infinite;
+      display: block;
+      line-height: 1.1;
+    }
+    @keyframes shimmerText {
+      from { background-position: 0% center; }
+      to   { background-position: 200% center; }
+    }
+
+    .header-sub {
+      color: rgba(255,255,255,0.35);
+      font-size: 11px; letter-spacing: 4px;
+      text-transform: uppercase; margin-top: 10px;
+      animation: fadeDown 0.7s ease 0.2s both;
+    }
+
+    .header-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+      margin: 14px auto 0;
+      animation: fadeDown 0.7s ease 0.25s both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       GRID
+    ══════════════════════════════ */
+    .grid {
+      position: relative; z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════
+       CARD
+    ══════════════════════════════ */
+    .card {
+      background: linear-gradient(160deg, #0f0f28 0%, #180d2e 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      opacity: 0; /* starts hidden, JS reveals */
+      transition:
+        transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+      position: relative;
+    }
+
+    /* Shimmer sweep on hover */
+    .card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,0.04) 50%,
+        transparent 70%
+      );
+      background-size: 200% 100%;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .card:hover::before {
+      opacity: 1;
+      animation: shimmerSweep 0.7s ease forwards;
+    }
+    @keyframes shimmerSweep {
+      from { background-position: -100% 0; }
+      to   { background-position: 200% 0; }
+    }
+
+    /* Glow border on hover */
+    .card::after {
+      content: '';
+      position: absolute; inset: -1px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6a00ff, #ff0080, #ffd700, #6a00ff);
+      background-size: 300% 300%;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+      animation: gradientRotate 4s linear infinite;
+    }
+    @keyframes gradientRotate {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .card:hover::after { opacity: 1; }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.025);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.7),
+        0 0 40px rgba(106,0,255,0.15),
+        0 0 80px rgba(255,0,128,0.08);
+    }
+
+    /* Visible state (added by JS) */
+    .card.visible {
+      animation: cardReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Photo ── */
+    .card-photo {
+      width: 100%; height: 185px;
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .card-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.6s ease;
+    }
+    .card:hover .card-photo img { transform: scale(1.1); }
+
+    /* Gradient overlay */
+    .card-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 30%,
+        rgba(15,15,40,0.7) 70%,
+        rgba(15,15,40,0.95) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Placeholder */
+    .photo-ph {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px; color: rgba(255,255,255,0.25);
+    }
+    .photo-ph-icon { font-size: 46px; animation: floatIcon 3s ease-in-out infinite; }
+    @keyframes floatIcon {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .photo-ph-text { font-size: 11px; text-align: center; line-height: 1.6; }
+
+    /* Memory number badge */
+    .card-num {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+      font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 1.5px;
+    }
+
+    /* Icon badge */
+    .card-icon {
+      position: absolute; bottom: 12px; right: 12px; z-index: 3;
+      font-size: 28px;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+    }
+    .card:hover .card-icon { transform: scale(1.2) rotate(-8deg); }
+
+    /* ── Body ── */
+    .card-body {
+      padding: 20px 20px 22px;
+      flex: 1; display: flex; flex-direction: column; gap: 8px;
+      position: relative; z-index: 2;
+    }
+
+    .card-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 23px; color: white; font-weight: 700;
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+    .card:hover .card-title { color: #ffd700; }
+
+    .card-subtitle {
+      font-size: 10px; letter-spacing: 2px;
+      color: rgba(255,215,0,0.6); text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card-divider {
+      width: 32px; height: 2px;
+      background: linear-gradient(90deg, #ffd700, #ff0080, transparent);
+      border-radius: 1px;
+      transition: width 0.4s ease;
+    }
+    .card:hover .card-divider { width: 60px; }
+
+    .card-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.75; flex: 1;
+      transition: color 0.3s;
+    }
+    .card:hover .card-text { color: rgba(255,255,255,0.65); }
+
+    /* Read more hint */
+    .card-more {
+      font-size: 11px; font-weight: 700;
+      color: rgba(255,215,0,0.5);
+      letter-spacing: 1px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+      transition: all 0.3s;
+    }
+    .card:hover .card-more {
+      color: rgba(255,215,0,0.9);
+      gap: 10px;
+    }
+    .card-more-arrow { font-size: 14px; transition: transform 0.3s; }
+    .card:hover .card-more-arrow { transform: translateX(4px); }
+
+    /* ══════════════════════════════
+       MODAL
+    ══════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 600;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 20px;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: linear-gradient(160deg, #12122e, #1e0d36);
+      border: 1px solid rgba(255,215,0,0.15);
+      border-radius: 24px;
+      max-width: 540px; width: 100%;
+      overflow: hidden;
+      box-shadow:
+        0 0 100px rgba(106,0,255,0.2),
+        0 0 60px rgba(255,0,128,0.1),
+        0 40px 100px rgba(0,0,0,0.8);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.show .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-photo {
+      width: 100%; height: 230px;
+      position: relative; overflow: hidden;
+    }
+    .modal-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 8s ease;
+    }
+    .modal-overlay.show .modal-photo img { transform: scale(1.06); }
+
+    .modal-photo-ph {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+      background: linear-gradient(135deg, #1a2a5a, #2a1a5a);
+    }
+    .modal-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, #12122e 100%);
+    }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; z-index: 10;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white; width: 36px; height: 36px;
+      border-radius: 50%; font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover {
+      background: rgba(255,255,255,0.2);
+      transform: rotate(90deg);
+    }
+
+    .modal-body { padding: 28px 34px 36px; }
+
+    .modal-icon {
+      font-size: 44px; display: block; margin-bottom: 12px;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    .modal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px; font-weight: 700;
+      background: linear-gradient(135deg, #fff, #ffd700);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px; line-height: 1.2;
+    }
+
+    .modal-subtitle {
+      font-size: 10px; letter-spacing: 3px;
+      color: rgba(255,215,0,0.6); text-transform: uppercase;
+      font-weight: 700; margin-bottom: 18px;
+    }
+
+    .modal-divider {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, #ffd700, #ff0080);
+      border-radius: 1px; margin-bottom: 18px;
+    }
+
+    .modal-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 19px; color: rgba(255,255,255,0.78);
+      line-height: 2;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .card-photo { height: 200px; }
+      body { padding: 80px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../index.html" class="back-btn">← Home</a>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+  <!-- Backgrounds -->
+  <div class="aurora">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+  <div class="starfield" id="starfield"></div>
+  <div class="rain"      id="rain"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <span class="header-badge">🎉 Happy Birthday  🎉</span>
+    <span class="header-title">Cute Memories</span>
+    <p class="header-sub">click any memory to relive it</p>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid" id="grid"></div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-photo" id="modalPhoto"></div>
+      <div class="modal-body">
+        <span class="modal-icon"    id="modalIcon"></span>
+        <div class="modal-title"    id="modalTitle"></div>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+        <div class="modal-divider"></div>
+        <p   class="modal-text"     id="modalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // ─── Memory data ───────────────────────────────────
+  const memories = [
+    {
+      num:'01', icon:'🎉', photo:'../assets/images/photo1.svg',
+      title:'The First Day',
+      subtitle:'Where it all began',
+      text:'Remember the very first time we met? Neither of us knew we were about to make a friend for life. That day changed everything and I wouldn\'t trade it for anything.'
+    },
+    {
+      num:'02', icon:'😂', photo:'../assets/images/photo2.svg',
+      title:'The Stupid Laughs',
+      subtitle:'Makes no sense but still funny',
+      text:'Those moments where something dumb made us laugh for way too long. Nobody else gets it. That\'s exactly what makes them ours.'
+    },
+    {
+      num:'03', icon:'🌙', photo:'../assets/images/photo3.svg',
+      title:'Late Night Talks',
+      subtitle:'3am conversations hit different',
+      text:'The late-night chats that started about nothing and somehow turned into the most real conversations. Those moments remind me why you\'re my person.'
+    },
+    {
+      num:'04', icon:'🚀', photo:'../assets/images/photo4.svg',
+      title:'Our Adventures',
+      subtitle:'Spontaneous & unplanned',
+      text:'Every trip, every random outing, every "let\'s just go" moment — they all became memories I look back on and smile. Here\'s to all the ones still ahead!'
+    },
+    {
+      num:'05', icon:'🍕', photo:'../assets/images/photo1.svg',
+      title:'Food & Vibes',
+      subtitle:'Best combo ever',
+      text:'Half our best memories involve food. Don\'t even argue. Whether it was a fancy place or just grabbing something cheap — it always hit different with you there.'
+    },
+    {
+      num:'06', icon:'🎵', photo:'../assets/images/photo2.svg',
+      title:'Our Playlist',
+      subtitle:'Songs that remind me of you',
+      text:'Every song that comes on and makes me think of you, of us, of a specific moment. You\'ve permanently ruined — in the best way — so many songs for me.'
+    },
+    {
+      num:'07', icon:'💪', photo:'../assets/images/photo3.svg',
+      title:'Showing Up',
+      subtitle:'Real friendship looks like this',
+      text:'You showed up when it mattered. No questions asked, no conditions. That\'s the kind of friend you are — and that\'s something I never take for granted.'
+    },
+    {
+      num:'08', icon:'🌟', photo:'../assets/images/couple.svg',
+      title:'Us, Always',
+      subtitle:'Many more years to go',
+      text:'Here\'s to all the memories we\'ve made and all the ones still to come. More chaos, more laughs, more late nights, more everything. Happy Birthday bestie — you deserve the world! 🎂'
+    },
+  ];
+
+  // ─── Build grid ───────────────────────────────────
+  const grid = document.getElementById('grid');
+  memories.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openModal(i);
+    card.innerHTML = `
+      <div class="card-photo">
+        <img src="${m.photo}" alt="${m.title}"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'"/>
+        <div class="photo-ph">
+          <div class="photo-ph-icon">${m.icon}</div>
+          <div class="photo-ph-text">Add <strong>photo${i+1}.jpg</strong></div>
+        </div>
+        <div class="card-photo-overlay"></div>
+        <div class="card-num">Memory ${m.num}</div>
+        <div class="card-icon">${m.icon}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${m.title}</div>
+        <div class="card-subtitle">${m.subtitle}</div>
+        <div class="card-divider"></div>
+        <p class="card-text">${m.text.slice(0,85)}...</p>
+        <div class="card-more">
+          <span>Read More</span>
+          <span class="card-more-arrow">→</span>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // ─── Scroll reveal ────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        const delay = Array.from(grid.children).indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  grid.querySelectorAll('.card').forEach(c => observer.observe(c));
+
+  // ─── Modal ────────────────────────────────────────
+  function openModal(i) {
+    const m = memories[i];
+    document.getElementById('modalIcon').textContent     = m.icon;
+    document.getElementById('modalTitle').textContent    = m.title;
+    document.getElementById('modalSubtitle').textContent = m.subtitle;
+    document.getElementById('modalText').textContent     = m.text;
+    document.getElementById('modalPhoto').innerHTML = `
+      <img src="${m.photo}" alt="${m.title}" onerror="this.style.display='none'"/>
+      <div class="modal-photo-ph" style="position:absolute;inset:0;">${m.icon}</div>`;
+    document.getElementById('modalOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ─── Starfield ────────────────────────────────────
+  const sf = document.getElementById('starfield');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random() * 2.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+      animation-duration:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*4}s;
+      opacity:${0.3+Math.random()*0.7};
+    `;
+    sf.appendChild(s);
+  }
+
+  // ─── Rain ─────────────────────────────────────────
+  const rain = document.getElementById('rain');
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'drop';
+    d.style.cssText = `
+      left:${Math.random()*100}vw;
+      height:${14+Math.random()*20}px;
+      animation-duration:${2.5+Math.random()*3}s;
+      animation-delay:${Math.random()*5}s;
+      opacity:${0.3+Math.random()*0.4};
+    `;
+    rain.appendChild(d);
+  }
+
+  // ─── Particles ────────────────────────────────────
+  const particlesEl = document.getElementById('particles');
+  const particleList = ['🎉','✨','⭐','💛','🎊','💫','🌟','🎈'];
+  function spawnParticle() {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = particleList[Math.floor(Math.random() * particleList.length)];
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      font-size:${10+Math.random()*14}px;
+      animation-duration:${7+Math.random()*6}s;
+      animation-delay:${Math.random()*2}s;
+    `;
+    particlesEl.appendChild(el);
+    setTimeout(() => el.remove(), 14000);
+  }
+  for (let i = 0; i < 14; i++) setTimeout(spawnParticle, i * 500);
+  setInterval(spawnParticle, 1800);
+
+  // ─── Music ────────────────────────────────────────
+  let musicOn = false;
+  function toggleMusic() {
+    musicOn = !musicOn;
+    document.getElementById('musicBtn').classList.toggle('spin', musicOn);
+  }
+  </script>
+</body>
+</html>
